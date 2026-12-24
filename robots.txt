@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://deelum-lang.github.io/sitemap.xml

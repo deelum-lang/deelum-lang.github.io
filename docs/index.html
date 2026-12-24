@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Documentation · Deelum</title>
+    <meta
+      name="description"
+      content="Install Deelum, write your first .dlml file and learn how to check, review and package it."
+    />
+    <link rel="canonical" href="https://deelum-lang.github.io/docs/" />
+    <meta name="theme-color" content="#080d12" />
+    <meta property="og:title" content="Documentation · Deelum" />
+    <meta
+      property="og:description"
+      content="Install Deelum, write your first .dlml file and learn how to check, review and package it."
+    />
+    <meta property="og:url" content="https://deelum-lang.github.io/docs/" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://deelum-lang.github.io/assets/share.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/assets/logo.png" />
+    <link rel="apple-touch-icon" href="/assets/logo.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link
+      rel="preload"
+      href="/assets/space.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script type="application/ld+json">
+      {}
+    </script>
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.theme || "dark";
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/assets/site.css" />
+    <script defer src="/assets/release.js"></script>
+    <script defer src="/assets/site.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/"
+          ><img src="/assets/logo.png" width="36" height="36" alt="" />Deelum</a
+        >
+        <nav id="nav">
+          <a href="/docs/" aria-current="page">Docs</a
+          ><a href="/examples/">Examples</a><a href="/downloads/">Downloads</a
+          ><a href="/changelog/">Changelog</a>
+        </nav>
+        <div class="tools">
+          <button id="search" aria-label="Search site">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m21 21-4.34-4.34" />
+              <circle cx="11" cy="11" r="8" /></svg
+            ><kbd>⌘ K</kbd></button
+          ><button id="theme" aria-label="Switch theme">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" /></svg
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+              />
+            </svg></button
+          ><a href="https://github.com/deelum-lang/deelum" class="github"
+            ><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+              />
+            </svg>
+            GitHub
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" /></svg></a
+          ><button
+            id="menu"
+            aria-controls="nav"
+            aria-expanded="false"
+            aria-label="Menu"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 5h16" />
+              <path d="M4 12h16" />
+              <path d="M4 19h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap article">
+        <aside>
+          <a href="/">Home</a> / Documentation
+          <div>
+            <a href="#start">Your first program</a
+            ><a href="#variables">Variables and input</a
+            ><a href="#logic">Conditions and loops</a
+            ><a href="#phrases">Custom phrases</a
+            ><a href="#review">Review and lock</a
+            ><a href="#effects">Check external effects</a
+            ><a href="#pack">Pack an executable</a
+            ><a href="#diagnostics">Errors and debugging</a
+            ><a href="#updates">Updates and recovery</a
+            ><a href="#reference">Full reference</a>
+          </div>
+        </aside>
+        <article>
+          <div class="intro">
+            <div class="eyebrow">Deelum / Documentation</div>
+            <h1>Documentation</h1>
+            <p>
+              Install Deelum, write your first .dlml file and learn how to
+              check, review and package it.
+            </p>
+          </div>
+          <section id="start">
+            <h2>Your first program</h2>
+            <p>
+              <a href="/downloads/">Install the compiler</a> and open Deelum
+              Studio. Save the following as <code>first.dlml</code>. Press F5 in
+              Studio or run it from the terminal in the same folder.
+            </p>
+            <div class="snippet">
+              <pre><code># Keep track of the score
+remember score as 10
+add 5 to score
+double score
+
+display score</code></pre>
+              <button class="copy" title="Copy code" aria-label="Copy code">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path
+                    d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div class="snippet">
+              <pre><code>deelum run first.dlml</code></pre>
+              <button class="copy" title="Copy code" aria-label="Copy code">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path
+                    d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+                  />
+                </svg>
+              </button>
+            </div>
+            <p>
+              You should see <code>30</code>. Change the starting score to 12
+              and run it again. You’ll get 34.
+            </p>
+          </section>
+          <section id="variables">
+            <h2>Variables and input</h2>
+            <p>
+              Use <code>remember</code> to declare a name. A declaration without
+              a value starts as None. Reading a name before declaring it raises
+              E302. Use quotes for text.
+            </p>
+            <div class="snippet">
+              <pre><code>initialize nickname
+remember coins as 6
+set coins to 12
+ask &quot;Name? &quot; as text player
+display &quot;{player} has {coins} coins&quot;</code></pre>
+              <button class="copy" title="Copy code" aria-label="Copy code">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path
+                    d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+                  />
+                </svg>
+              </button>
+            </div>
+          </section>
+          <section id="logic">
+            <h2>Conditions and loops</h2>
+            <p>
+              Indent blocks by four spaces. Use explicit names so each line
+              makes sense on its own.
+            </p>
+            <div class="snippet">
+              <pre><code>remember score as 0
+repeat 3 times:
+    add 5 to score
+if score is at least 15:
+    display &quot;Level up!&quot;
+else:
+    display &quot;Keep going&quot;</code></pre>
+              <button class="copy" title="Copy code" aria-label="Copy code">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path
+                    d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+                  />
+                </svg>
+              </button>
+            </div>
+          </section>
+          <section id="phrases">
+            <h2>Custom phrases</h2>
+            <p>
+              Define a phrase before using it. Each slot captures a single name,
+              number or quoted string. Use every slot in the action. Two
+              definitions matching the same line produce an ambiguity error.
+            </p>
+            <div class="snippet">
+              <pre><code>phrase &quot;award {player} a bonus of {value}&quot; means add {value} to {player}
+Start score at 18 then award score a bonus of 7.
+If score is greater than or equal to 25 then display &quot;Promoted&quot; otherwise display &quot;Keep playing&quot;.
+assert score == 25</code></pre>
+              <button class="copy" title="Copy code" aria-label="Copy code">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path
+                    d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+                  />
+                </svg>
+              </button>
+            </div>
+          </section>
+          <section id="review">
+            <h2>Review and lock</h2>
+            <p>
+              Ordinary checked statements run directly. For proposed rewrites,
+              inspect the expansion and type <code>yes</code> at review only if
+              it matches your intent. Try this in a new directory.
+            </p>
+            <div class="snippet">
+              <pre><code>deelum examples
+deelum translate deelum-examples/club.dlml
+deelum review deelum-examples/club.dlml
+deelum run deelum-examples/club.dlml --locked</code></pre>
+              <button class="copy" title="Copy code" aria-label="Copy code">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path
+                    d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+                  />
+                </svg>
+              </button>
+            </div>
+            <p>
+              Keep the <code>.dlml.lock</code> beside your file. Review again
+              after changing source, linked modules or compiler version. A lock
+              preserves the approved interpretation. Inputs can still change.
+            </p>
+          </section>
+          <section id="effects">
+            <h2>Check external effects</h2>
+            <p>
+              Inspect potential operations across the program, including unused
+              functions. Pure mode rejects file access, network operations,
+              keyboard input, desktop windows, randomness and other external
+              effects. Printing works. This check is not a security sandbox.
+            </p>
+            <div class="snippet">
+              <pre><code>deelum effects first.dlml
+deelum run first.dlml --pure</code></pre>
+              <button class="copy" title="Copy code" aria-label="Copy code">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path
+                    d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+                  />
+                </svg>
+              </button>
+            </div>
+          </section>
+          <section id="pack">
+            <h2>Pack an executable</h2>
+            <p>
+              Run Pack in Studio or use the command below. Share
+              <code>first.exe</code> on Windows or <code>first.run</code> on
+              Linux and macOS. Build for the target OS and CPU. Keep external
+              data files with your program.
+            </p>
+            <div class="snippet">
+              <pre><code>deelum pack first.dlml</code></pre>
+              <button class="copy" title="Copy code" aria-label="Copy code">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path
+                    d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+                  />
+                </svg>
+              </button>
+            </div>
+            <p>
+              The VM packer accepts up to 4 MiB of compressed bytecode. The
+              <code>build</code> command exports Python source instead.
+            </p>
+          </section>
+          <section id="diagnostics">
+            <h2>Errors and debugging</h2>
+            <p>
+              The compiler includes a sarcastic punchline by default. Choose
+              quiet mode to suppress it. JSON lint output works well in editors.
+            </p>
+            <div class="snippet">
+              <pre><code>deelum check first.dlml --mood quiet
+deelum lint first.dlml --json
+deelum debug first.dlml</code></pre>
+              <button class="copy" title="Copy code" aria-label="Copy code">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path
+                    d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+                  />
+                </svg>
+              </button>
+            </div>
+          </section>
+          <section id="updates">
+            <h2>Updates and recovery</h2>
+            <p>
+              Packaged compilers check stable GitHub releases on ordinary
+              launches at most every six hours. The update applies on the next
+              launch. Set <code>DEELUM_UPDATE=off</code> to stop background
+              checks.
+            </p>
+            <div class="snippet">
+              <pre><code>deelum update
+deelum update --reset</code></pre>
+              <button class="copy" title="Copy code" aria-label="Copy code">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path
+                    d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+                  />
+                </svg>
+              </button>
+            </div>
+            <p>
+              Use the second command only to return to the installed version.
+            </p>
+          </section>
+          <section id="reference">
+            <h2>Full reference</h2>
+            <p>
+              Deelum supports a defined range of English. Unsupported sentences
+              can require rewording. The optional offline neural reader is
+              experimental. Always inspect its proposals.
+            </p>
+            <p>
+              <a href="https://github.com/deelum-lang/deelum/blob/main/GUIDE.md"
+                >Language guide ↗</a
+              >
+            </p>
+            <p>
+              <a href="https://github.com/deelum-lang/deelum/blob/main/SPEC.md"
+                >VM specification ↗</a
+              >
+            </p>
+            <p>
+              <a
+                href="https://github.com/deelum-lang/deelum/blob/main/CLASSIC.md"
+                >Classic compiler and local model setup ↗</a
+              >
+            </p>
+          </section>
+        </article>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap bar">
+        <a class="brand" href="/"
+          ><img src="/assets/logo.png" width="36" height="36" alt="" />Deelum</a
+        ><a href="/docs/">Documentation</a
+        ><a href="https://github.com/deelum-lang/deelum/issues"
+          >Report an issue ↗</a
+        ><a href="https://github.com/deelum-lang/deelum">GitHub ↗</a
+        ><a href="#main">Back to top ↑</a>
+      </div>
+    </footer>
+    <dialog aria-label="Search Deelum">
+      <form method="dialog">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m21 21-4.34-4.34" />
+          <circle cx="11" cy="11" r="8" /></svg
+        ><input
+          aria-label="Search"
+          placeholder="Search docs, examples, downloads…"
+          autofocus
+        /><button>Esc</button>
+      </form>
+      <div id="results"></div>
+    </dialog>
+    <div role="status" id="toast"></div>
+  </body>
+</html>
