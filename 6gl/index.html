@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>What is 6GL? · Deelum</title>
+    <meta
+      name="description"
+      content="Explore Deelum’s approach to sixth-generation programming. Change an English instruction and see the exact operation and result."
+    />
+    <link rel="canonical" href="https://deelum-lang.github.io/6gl/" />
+    <meta name="theme-color" content="#080d12" />
+    <meta property="og:title" content="What is 6GL? · Deelum" />
+    <meta
+      property="og:description"
+      content="Explore Deelum’s approach to sixth-generation programming. Change an English instruction and see the exact operation and result."
+    />
+    <meta property="og:url" content="https://deelum-lang.github.io/6gl/" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://deelum-lang.github.io/assets/share.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/assets/logo.png" />
+    <link rel="apple-touch-icon" href="/assets/logo.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link
+      rel="preload"
+      href="/assets/space.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.theme || "dark";
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/assets/site.css" />
+    <script defer src="/assets/release.js"></script>
+    <script defer src="/assets/site.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/"
+          ><img
+            src="/assets/logo.png"
+            width="36"
+            height="36"
+            alt=""
+          />Deelum<span class="badge">6GL</span></a
+        >
+        <nav id="nav">
+          <a href="/6gl/" aria-current="page">What is 6GL?</a>
+          <a href="/docs/">Docs</a><a href="/examples/">Examples</a
+          ><a href="/downloads/">Downloads</a
+          ><a href="/changelog/">Changelog</a>
+        </nav>
+        <div class="tools">
+          <button id="search" aria-label="Search site">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m21 21-4.34-4.34" />
+              <circle cx="11" cy="11" r="8" /></svg
+            ><kbd>⌘ K</kbd></button
+          ><button id="theme" aria-label="Switch theme">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" /></svg
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+              />
+            </svg></button
+          ><a href="https://github.com/deelum-lang/deelum" class="github"
+            ><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+              />
+            </svg>
+            GitHub
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" /></svg></a
+          ><button
+            id="menu"
+            aria-controls="nav"
+            aria-expanded="false"
+            aria-label="Menu"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 5h16" />
+              <path d="M4 12h16" />
+              <path d="M4 19h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap narrow concept">
+        <div class="intro">
+          <div class="eyebrow">Deelum / 6GL</div>
+          <h1>What is <strong>6GL?</strong></h1>
+          <p>
+            6GL stands for <b>sixth-generation programming language</b>. It’s
+            our name for a way of programming where you write instructions in
+            English and define exactly what your words mean.
+          </p>
+        </div>
+        <h2>What counts as a bonus?</h2>
+        <p>
+          Imagine a club where 25 points earns a promotion. A player has 18. You
+          want to write “award score a bonus of 7” and have everyone on the team
+          agree on what that does.
+        </p>
+        <p>In Deelum, you can put the definition right in your program.</p>
+        <div class="snippet">
+          <pre><code>phrase "award {player} a bonus of {value}" means add {value} to {player}</code></pre>
+          <button class="copy" aria-label="Copy phrase">Copy</button>
+        </div>
+        <div class="lab">
+          <div class="eyebrow">Try the rule</div>
+          <label for="bonus"
+            >Bonus points <output id="points" for="bonus">7</output></label
+          >
+          <input type="range" min="0" max="15" value="7" id="bonus" />
+          <div class="steps" aria-live="polite">
+            <div>
+              <small>Your instruction</small
+              ><code id="written">award score a bonus of 7</code>
+            </div>
+            <div>
+              <small>After translation</small
+              ><code id="expanded">add 7 to score</code>
+            </div>
+            <div>
+              <small>Result</small><b id="outcome">18 + 7 = 25 · Promoted</b>
+            </div>
+          </div>
+        </div>
+        <p>
+          Try 6 points. The player falls one point short. This interactive
+          example illustrates the rule in your browser. To inspect the
+          compiler’s actual translation, run the
+          <a class="textlink" href="/examples/#bonus">club example</a> locally.
+        </p>
+        <h2>How much English can I use?</h2>
+        <p>
+          Start with instructions Deelum understands, then add phrases for your
+          project. “Give everyone a fair bonus” leaves two questions open. Who
+          qualifies? How many points do they get? Put those answers in your
+          code.
+        </p>
+        <h2>Keep the meaning you approved.</h2>
+        <p>
+          Run <code>deelum translate</code> with your filename to inspect the
+          steps. Review them and save a lock file so future runs can use the
+          translation you checked.
+        </p>
+        <div class="snippet">
+          <pre><code>deelum examples
+deelum translate deelum-examples/club.dlml
+deelum review deelum-examples/club.dlml
+deelum run deelum-examples/club.dlml --locked</code></pre>
+          <button class="copy" aria-label="Copy commands">Copy</button>
+        </div>
+        <div class="actions">
+          <a class="primary" href="/downloads/">Download Deelum</a
+          ><a class="secondary" href="/docs/#phrases">Learn phrases →</a>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap bar">
+        <a class="brand" href="/"
+          ><img
+            src="/assets/logo.png"
+            width="36"
+            height="36"
+            alt=""
+          />Deelum<span class="badge">6GL</span></a
+        ><a href="/docs/">Documentation</a
+        ><a href="https://github.com/deelum-lang/deelum/issues"
+          >Report an issue ↗</a
+        ><a href="https://github.com/deelum-lang/deelum">GitHub ↗</a
+        ><a href="#main">Back to top ↑</a>
+      </div>
+    </footer>
+    <dialog aria-label="Search Deelum">
+      <form method="dialog">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m21 21-4.34-4.34" />
+          <circle cx="11" cy="11" r="8" /></svg
+        ><input
+          aria-label="Search"
+          placeholder="Search docs, examples, downloads…"
+          autofocus
+        /><button>Esc</button>
+      </form>
+      <div id="results"></div>
+    </dialog>
+    <div role="status" id="toast"></div>
+  </body>
+</html>

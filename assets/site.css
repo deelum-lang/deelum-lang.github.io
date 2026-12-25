@@ -926,3 +926,140 @@ form button {
 .layers textarea::selection {
   background: #49bc974f;
 }
+.badge {
+  color: var(--green);
+  font: 14px Mono;
+  letter-spacing: 0.01em;
+  padding: 3px 6px;
+  background: var(--wash);
+  border: 1px solid color-mix(in srgb, var(--green) 28%, transparent);
+  border-radius: 6px;
+}
+.gen {
+  color: var(--green);
+  font-weight: 550;
+}
+.gen:hover {
+  text-decoration: underline;
+}
+.lead {
+  max-width: 640px;
+}
+.cards {
+  margin-top: 32px;
+}
+.concept {
+  max-width: 790px;
+}
+.concept .intro p {
+  max-width: none;
+}
+.concept .intro b {
+  font-weight: 600;
+  color: var(--fg);
+}
+.lab {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(18px, 4vw, 34px);
+  background: var(--panel);
+}
+.lab label,
+.steps > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lab label {
+  font-size: 20px;
+  font-weight: 600;
+}
+.lab output {
+  font: 24px Mono;
+  color: var(--green);
+}
+.lab input {
+  display: block;
+  width: 100%;
+  margin: 14px 0 24px;
+  accent-color: var(--green);
+  cursor: pointer;
+  height: 26px;
+}
+.steps > div {
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+}
+.steps > div:last-child {
+  padding-bottom: 0;
+}
+.steps code {
+  font-size: clamp(14px, 2vw, 17px);
+}
+.steps small {
+  font-size: 14px;
+}
+.concept .snippet .copy {
+  font-size: 12px;
+}
+@media (max-width: 1120px) {
+  nav {
+    gap: 17px;
+  }
+  .tools {
+    gap: 12px;
+  }
+  kbd {
+    display: none;
+  }
+}
+@media (min-width: 801px) and (max-width: 960px) {
+  .github {
+    font-size: 0;
+    gap: 0;
+  }
+  .github svg:last-child {
+    display: none;
+  }
+  nav {
+    font-size: 13px;
+    gap: 12px;
+  }
+  .brand {
+    gap: 6px;
+    font-size: 21px;
+  }
+}
+@media (max-width: 530px) {
+  .badge {
+    font-size: 11px;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .version {
+    font-size: 11px;
+    gap: 6px;
+  }
+  .steps > div {
+    align-items: start;
+    flex-direction: column;
+  }
+  .concept .actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .concept .actions a {
+    justify-content: center;
+  }
+}
+@media (max-width: 360px) {
+  .tools {
+    gap: 8px;
+  }
+  .version {
+    font-size: 10px;
+  }
+}

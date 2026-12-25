@@ -1,4 +1,4 @@
-# Deelum website
+# Deelum 6GL website
 
 The official site for the Deelum programming language. Static HTML, CSS and JavaScript with locally hosted fonts and icons. No build or package install is required.
 
@@ -9,6 +9,10 @@ The official site for the Deelum programming language. Static HTML, CSS and Java
 3. Open https://deelum-lang.github.io/ after the Pages deployment succeeds. Test /downloads/ and a missing path to check the custom 404.
 
 For local development, serve this directory at the root of any static HTTP server. For example, run `python3 -m http.server 8000` and visit http://localhost:8000/.
+
+## Sixth-generation programming
+
+The /6gl/ page defines the project’s use of 6GL. Its interactive example models the club scoring rule locally. Keep its translation in sync with the bundled club example.
 
 ## Releases
 

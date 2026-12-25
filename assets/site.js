@@ -77,6 +77,11 @@ function toggle(show) {
 menu.onclick = () => toggle(!nav.classList.contains("open"));
 const catalog = [
   [
+    "What is 6GL? · Sixth-generation programming",
+    "6gl/",
+    "6th generation language plain english bonus",
+  ],
+  [
     "Download Deelum · Windows, macOS, Linux",
     "downloads/",
     "install deb rpm arm64 arch portable",
@@ -439,3 +444,23 @@ if ($("#history, [data-ver]"))
   refresh().catch(() => {
     /* The embedded release stays available. */
   });
+
+const bonus = $('#bonus[type="range"]');
+if (bonus) {
+  const updateScore = () => {
+    const value = bonus.valueAsNumber,
+      total = 18 + value;
+    $("#points").textContent = value;
+    $("#written").textContent = "award score a bonus of " + value;
+    $("#expanded").textContent = "add " + value + " to score";
+    $("#outcome").textContent =
+      "18 + " +
+      value +
+      " = " +
+      total +
+      " · " +
+      (total >= 25 ? "Promoted" : "Keep playing");
+  };
+  bonus.addEventListener("input", updateScore);
+  updateScore();
+}
